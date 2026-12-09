@@ -1,0 +1,10 @@
+2 ways by which Reconciliation will happen in our case -> REFUND
+
+1. Cron Job at PaymentService Side which will run once in 24 hours and look for all payments
+with PENDING status in last 24 hours and then for each of them, ask status from PG
+
+For payments which are received after 24 hours with PG
+
+2. Another webhook endpoint which PG will call to send summary of all payments happened over last week
+with status and then status PaymentService can scan that summary and look for discrepancy and
+accordingly do refund.
